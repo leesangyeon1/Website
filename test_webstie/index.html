@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Check test — IT Infrastructure & Systems Specialist</title>
+  <meta name="description" content="HPC & Kubernetes-focused Systems Administrator: clusters, Slurm, InfiniBand, automation, and reliable infrastructure." />
+  <meta property="og:title" content="IT Infrastructure & Systems Specialist" />
+  <meta property="og:description" content="HPC & Kubernetes-focused Systems Administrator: clusters, Slurm, InfiniBand, automation, and reliable infrastructure." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/preview.png" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root{
+      --bg:#0b1220; --panel:#0f172a; --panel-2:#111827; --txt:#e5e7eb; --muted:#9ca3af;
+      --acc:#60a5fa; --acc-2:#34d399; --ring:#2563eb;
+      --card:#111827; --border:#1f2937; --header-h:64px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background-color:#060010;
+      background-image:linear-gradient(180deg,var(--bg),#070b14 70%);
+      color:var(--txt);
+      padding-top:var(--header-h); /* 고정 헤더 높이만큼 여백 */
+      position:relative;
+    }
+    a{color:var(--acc);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* 고정 헤더 */
+    header{
+      position:fixed;left:0;right:0;top:0;
+      height:var(--header-h);
+      display:flex;align-items:center;
+      backdrop-filter:saturate(180%) blur(10px);
+      background:rgba(11,18,32,.7);
+      border-bottom:1px solid var(--border);
+      z-index:1000;transition:box-shadow .2s ease
+    }
+    .scrolled header{box-shadow:0 8px 24px rgba(0,0,0,.25)}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 24px}
+
+    /* 브랜드 영역 (LinkedIn 아이콘 + 이름) */
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand strong{font-size:15px;letter-spacing:.2px}
+    .brand .icon-btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:32px;height:32px;border-radius:8px;
+      border:1px solid var(--border);background:#0b1220;color:#cbd5e1;
+      transition:transform .12s ease, background .12s ease, color .12s ease, border-color .12s ease;
+    }
+    .brand .icon-btn:hover{transform:translateY(-1px);background:#111827;color:#fff;border-color:#263241}
+    .brand .icon-btn svg{width:18px;height:18px;display:block}
+
+    nav a{margin:0 10px;color:var(--txt);opacity:.9;font-size:14px;white-space:nowrap}
+    nav a:hover{opacity:1}
+    .nav-wrap{display:flex;gap:8px;align-items:center}
+    .cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--acc),#8b5cf6);color:white;border:0;padding:10px 14px;border-radius:12px;box-shadow:0 10px 24px rgba(99,102,241,.25);cursor:pointer}
+    .cta:focus{outline:2px solid var(--ring);outline-offset:3px}
+
+    .hero{padding:80px 24px 48px;border-bottom:1px solid var(--border)}
+    .hero .container{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+    .hero h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 0 16px}
+    .hero p{color:var(--muted);margin:0 0 18px;font-size:clamp(14px,2vw,18px)}
+    .tag{display:inline-block;padding:6px 10px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:12px;margin-right:8px;white-space:nowrap}
+    .panel{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--border);border-radius:18px;padding:18px}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:1024px){.hero .container{grid-template-columns:1fr}}
+    @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.grid{grid-template-columns:1fr}}
+
+    .section{padding:48px 24px;border-bottom:1px solid var(--border)}
+    .section h2{margin:0 0 16px;font-size:clamp(22px,3vw,28px)}
+    .muted{color:var(--muted)}
+    .chips{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{padding:6px 10px;background:#0b1220;border:1px solid var(--border);border-radius:999px;font-size:13px;color:#d1d5db}
+
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted)}
+    .stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .stack span{font-size:12px;border:1px solid var(--border);padding:4px 8px;border-radius:999px;color:#cbd5e1}
+
+    .timeline{position:relative;padding-left:18px}
+    .timeline:before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:#1f2937}
+    .item{position:relative;margin:18px 0;padding-left:12px}
+    .item:before{content:"";position:absolute;left:-1px;top:6px;width:10px;height:10px;border-radius:10px;background:var(--acc)}
+
+    .footer{padding:32px 24px;text-align:center;color:#94a3b8}
+    .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+    .ghost{background:transparent;border:1px solid var(--border);color:#fff;border-radius:12px;padding:9px 14px}
+
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    @media (max-width:900px){.contact{grid-template-columns:1fr}}
+    input,textarea{width:100%;padding:12px 14px;background:#0b1220;border:1px solid var(--border);border-radius:12px;color:#e5e7eb}
+    textarea{min-height:120px;resize:vertical}
+    label{font-size:14px;color:#cbd5e1}
+
+    /* ---- Scroll reveal ---- */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+    @media (prefers-reduced-motion: reduce){
+      .reveal{opacity:1;transform:none;transition:none}
+    }
+
+    #laserflow-background{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(96,165,250,0.18), transparent 70%),
+        radial-gradient(circle at 50% 115%, rgba(148,163,255,0.1), transparent 62%),
+        #060010;
+    }
+    #laserflow-background .laser-flow-container{
+      width:100%;
+      height:100%;
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+    }
+    #laserflow-background canvas{
+      width:100%;
+      height:100%;
+      display:block;
+      pointer-events:none;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Sangyeon Lee",
+    "jobTitle":"Systems Administrator / HPC & Kubernetes",
+    "url":"https://leesangyeon1.github.io",
+    "sameAs":["https://www.linkedin.com/in/sangyeon-lee-434325289"],
+    "knowsAbout":["HPC","Kubernetes","Linux","Slurm","InfiniBand","Networking","Ansible"]
+  }
+  </script>
+</head>
+<body>
+  <div id="laserflow-background" aria-hidden="true"></div>
+  <header id="top">
+    <div class="wrap container">
+      <div class="brand">
+        <!-- LinkedIn 아이콘 (좌측) -->
+        <a class="icon-btn" href="https://www.linkedin.com/in/sangyeon-lee-434325289"
+           target="_blank" rel="noreferrer noopener"
+           aria-label="LinkedIn (opens in a new tab)" title="LinkedIn">
+          <span class="sr-only">LinkedIn</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/>
+          </svg>
+        </a>
+        <!-- 아이콘 오른쪽에 이름 -->
+        <strong>Sangyeon Lee</strong>
+      </div>
+
+      <nav class="nav-wrap" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact" aria-label="Contact Sangyeon">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="reveal">
+        <span class="tag">HPC • Kubernetes • Linux</span>
+        <h1>Check test— IT Infrastructure & Systems Specialist</h1>
+        <p class="muted">I design, build, and care for reliable compute infrastructure: from HPC clusters (Slurm, MPI, InfiniBand) to Kubernetes platforms and secure Linux servers. I like turning messy systems into fast, well-documented, and automated ones.</p>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="cta" href="#projects">See Projects</a>
+          <a class="ghost" href="./pdf.html">Resume</a>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="grid">
+          <div class="card reveal"><h3>Clusters</h3><p>• Slurm • MPI • Kubernetes</p></div>
+          <div class="card reveal"><h3>IT</h3><p>• Active Directory • Windows Server • Troubleshooting</p></div>
+          <div class="card reveal"><h3>Networking</h3><p>• Cisco • Mellanox • VLAN</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section container reveal">
+    <h2>About</h2>
+    <p class="muted">Junior Computer Science – Information Technology major focused on systems and infrastructure. I’ve worked as an HPC Cluster Technician and Student Information Technician, supporting cluster expansion, job scheduling, and end-user workflows. I document thoroughly and prefer scripts for repeatability.</p>
+  </section>
+
+  <section id="experience" class="section container reveal">
+    <h2>Experience</h2>
+    <div class="timeline">
+
+      <div class="item">
+        <h3>HPC Cluster Technician · UCO <span class="muted">— 2024–Present</span></h3>
+        <ul class="muted">
+          <li>Administrate university Linux-based supercomputer server architectures and infrastructure.</li>
+          <li>Implemented Kubernetes cluster to support containerized workloads.</li>
+          <li>Developed expertise in high-performance computing (HPC) and cluster management.</li>
+          <li>Configured and maintained Cisco and Mellanox network switches, including InfiniBand connectivity for high-speed data transfer.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <h3>Student Information Technician · UCO <span class="muted">— 2024–Present</span></h3>
+        <ul class="muted">
+          <li>Trained new technicians on ticketing systems, Active Directory, device imaging, troubleshooting, and hardware/software support through hands-on projects.</li>
+          <li>Provided IT hardware maintenance and troubleshooting for university departments.</li>
+          <li>Diagnosed and resolved issues related to Windows, macOS, and the campus network environment.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <h3>Signal · Ground Operations Command <span class="muted">— 2020–2023</span></h3>
+        <ul class="muted">
+          <li>Ensured seamless and reliable node connections for military operations.</li>
+          <li>Operated advanced military communication devices.</li>
+          <li>Maintained communication centers and combat field communication stations.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects" class="section container reveal">
+    <h2>Selected Projects</h2>
+    <div class="grid">
+      <article class="card reveal">
+        <h3>HPC Node Communication Healthcheck</h3>
+        <p class="muted">MPI+Slurm script that verifies node-to-node connectivity and surfaces failures fast.</p>
+        <div class="stack"><span>MPI</span><span>Slurm</span><span>Bash</span></div>
+        <p style="margin-top:10px"><a href="https://lnkd.in/guZp7RHB" target="_blank" rel="noreferrer noopener">View write-up</a></p>
+      </article>
+      <article class="card reveal">
+        <h3>Kubernetes Dashboard Deployment</h3>
+        <p class="muted">Hardened dashboard with RBAC, service accounts, and namespaced access.</p>
+        <div class="stack"><span>K8s</span><span>RBAC</span><span>containerd</span></div>
+      </article>
+      <article class="card reveal">
+        <h3>BIND Authoritative + Caching Split</h3>
+        <p class="muted">Documented and deployed secure DNS with SELinux, views, and zone hygiene.</p>
+        <div class="stack"><span>BIND9</span><span>SELinux</span><span>DNS</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" class="section container reveal">
+    <h2>Skills</h2>
+    <div class="chips" aria-label="Skills list">
+      <span class="chip">Linux (RHEL/Alma)</span>
+      <span class="chip">Kubernetes</span>
+      <span class="chip">Slurm</span>
+      <span class="chip">MPI</span>
+      <span class="chip">InfiniBand/OFED</span>
+      <span class="chip">Bash/Shell</span>
+      <span class="chip">IBM server setup</span>
+      <span class="chip">Switch Configuration</span>
+      <span class="chip">Monitoring/Logging</span>
+    </div>
+  </section>
+
+  <section id="contact" class="section container reveal">
+    <h2>Contact</h2>
+    <p class="muted">Please let me know if you have any questions.</p>
+
+    <!-- ✅ FormSubmit 사용: 토큰 방식 (이 토큰은 예시이며, 실제 받은 토큰을 사용하세요) -->
+    <form class="panel" id="contactForm"
+          action="https://formsubmit.co/ec16ab93f6211f5040b34f4a0f49f40a"
+          method="POST" novalidate>
+      <!-- 옵션: 스팸 방지 허니팟 -->
+      <input type="text" name="_honey" style="display:none">
+      <!-- 옵션: CAPTCHA 끄기/켜기 -->
+      <input type="hidden" name="_captcha" value="true">
+      <!-- 옵션: 리다이렉트 (보낸 뒤 동일 페이지로) -->
+      <input type="hidden" name="_next" value="https://leesangyeon1.github.io/?sent=1">
+      <!-- 보기 좋은 테이블 템플릿 -->
+      <input type="hidden" name="_template" value="table">
+      <!-- 메일 제목/회신 주소를 JS로 동적 설정 -->
+      <input type="hidden" id="hsbj" name="_subject" value="">
+      <input type="hidden" id="hreply" name="_replyto" value="">
+
+      <div class="contact">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" placeholder="Your name" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="your@example.com" required />
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label for="msg">Message</label>
+        <textarea id="msg" name="message" placeholder="How can I help?" required></textarea>
+      </div>
+
+      <div class="btn-row" style="margin-top:12px">
+        <button class="cta" type="submit">Send</button>
+        <a class="ghost" href="mailto:slee103@uco.edu">Email instead</a>
+      </div>
+
+      <p id="formStatus" class="muted" role="status" aria-live="polite" style="margin-top:10px;"></p>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      © <span id="y"></span> Sangyeon Lee  • <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    // Copyright year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // 헤더 그림자
+    const onScroll = () => {
+      if (window.scrollY > 8) document.body.classList.add('scrolled');
+      else document.body.classList.remove('scrolled');
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive:true });
+
+    // 섹션 리빌
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if (e.isIntersecting) {
+            e.target.classList.add('show');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el=>el.classList.add('show'));
+    }
+
+    // 앵커 접근성 포커스
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', ()=>{
+        const id = a.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (target) {
+          setTimeout(()=>target.setAttribute('tabindex','-1'), 0);
+          setTimeout(()=>target.focus({preventScroll:true}), 600);
+        }
+      });
+    });
+
+    // ✅ 폼 전송 전 동적 설정: Name → Subject, Email → Reply-To
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    const nameEl = document.getElementById('name');
+    const emailEl = document.getElementById('email');
+    const subjectHidden = document.getElementById('hsbj');
+    const replyHidden = document.getElementById('hreply');
+
+    // URL 쿼리 ?sent=1 이면 전송 완료 배지 표시
+    const params = new URLSearchParams(location.search);
+    if (params.get('sent') === '1') {
+      const ok = document.createElement('div');
+      ok.textContent = '✅ Sent! Thanks — I will get back to you soon.';
+      ok.style.marginTop = '10px';
+      ok.className = 'muted';
+      document.querySelector('#contact .panel').appendChild(ok);
+      // 히스토리 정리 (새로고침 시 배지 반복 방지)
+      history.replaceState({}, '', location.pathname);
+    }
+
+    if (form) {
+      form.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const name = (nameEl.value || '').trim();
+        const email = (emailEl.value || '').trim();
+        subjectHidden.value = name ? `${name} — Website Contact` : 'Website Contact';
+        replyHidden.value = email;
+
+        status.textContent = 'Sending…';
+        const data = new FormData(form);
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: data,
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            // FormSubmit이 _next로 리다이렉트 처리하므로 여기선 대기
+            status.textContent = 'Redirecting…';
+            form.submit(); // 실제 제출
+          } else {
+            status.textContent = '⚠️ Failed to send. Please try again or use the email link.';
+          }
+        } catch (err) {
+          status.textContent = '⚠️ Network error. Please try again or use the email link.';
+        }
+      });
+    }
+  </script>
+  <script type="module" src="./laser-flow.js"></script>
+</body>
+</html>
